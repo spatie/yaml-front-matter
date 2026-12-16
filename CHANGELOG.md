@@ -2,6 +2,15 @@
 
 All Notable changes to `yaml-front-matter` will be documented in this file
 
+## 2.1.2 - 2026-12-16
+
+### What changed
+
+* Preserve Markdown horizontal rules and document text when there is no front matter at the start, by @codemaster844 in https://github.com/spatie/yaml-front-matter/pull/48.
+* Preserve existing parsing of front matter after a leading UTF-8 byte order mark on its own line, with regression coverage.
+
+**Full changelog**: https://github.com/spatie/yaml-front-matter/compare/2.1.1...2.1.2
+
 ## 2.1.1 - 2025-11-24
 
 ### What's Changed
