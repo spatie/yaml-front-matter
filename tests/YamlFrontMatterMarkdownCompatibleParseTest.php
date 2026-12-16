@@ -60,6 +60,17 @@ class YamlFrontMatterMarkdownCompatibleParseTest extends TestCase
     }
 
     /** @test */
+    public function it_leaves_horizontal_rules_in_a_string_without_front_matter_intact()
+    {
+        $contents = "Intro\n\n---\n\nSection two\n\n---\n\nSection three";
+
+        $document = YamlFrontMatter::markdownCompatibleParse($contents);
+
+        $this->assertEmpty($document->matter());
+        $this->assertEquals($contents, $document->body());
+    }
+
+    /** @test */
     public function it_can_parse_a_file_partial_front_matter()
     {
         // If there is only one YAML control block, (---) the front matter is invalid

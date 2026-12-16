@@ -65,6 +65,16 @@ class YamlFrontMatterTest extends TestCase
                 ['foo' => '---bar'],
                 [],
             ],
+            // Horizontal rules in a document without front matter
+            [
+                "Intro\n\n---\n\nfoo: bar\n\n---\n\nLorem ipsum.",
+                [],
+                [
+                    'Intro',
+                    'foo: bar',
+                    'Lorem ipsum.',
+                ],
+            ],
         ];
     }
 
