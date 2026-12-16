@@ -13,7 +13,7 @@ class YamlFrontMatter
         $parts = preg_split($pattern, PHP_EOL.ltrim($content));
 
         // Front matter has to open the document: a `---` further down is a horizontal rule.
-        if (count($parts) < 3 || trim($parts[0]) !== '') {
+        if (count($parts) < 3 || trim(preg_replace('/^\xEF\xBB\xBF/', '', ltrim($parts[0]))) !== '') {
             return new Document([], $content);
         }
 

@@ -39,7 +39,7 @@ class ComplexMarkdownParser
         foreach ($this->lines as $lineNumber => $lineContents) {
             if ($this->isFrontMatterControlBlock($lineContents)) {
                 $this->setFrontMatterLineNumber($lineNumber);
-            } elseif (! isset($this->frontMatterStartLine) && trim($lineContents) !== '') {
+            } elseif (! isset($this->frontMatterStartLine) && trim(preg_replace('/^\xEF\xBB\xBF/', '', $lineContents)) !== '') {
                 // Front matter has to open the document: a `---` further down is a horizontal rule.
                 return;
             }

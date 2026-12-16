@@ -120,4 +120,15 @@ class YamlFrontMatterMarkdownCompatibleParseTest extends TestCase
         $this->assertEquals(['foo' => 'bar'], $document->matter());
         $this->assertEmpty($document->body());
     }
+
+    /** @test */
+    public function it_can_parse_front_matter_after_a_byte_order_mark_on_its_own_line()
+    {
+        $contents = "\xEF\xBB\xBF\n---\nfoo: bar\n---\n\nLorem ipsum.";
+
+        $document = YamlFrontMatter::markdownCompatibleParse($contents);
+
+        $this->assertSame(['foo' => 'bar'], $document->matter());
+        $this->assertSame('Lorem ipsum.', $document->body());
+    }
 }
