@@ -60,6 +60,17 @@ class YamlFrontMatterMarkdownCompatibleParseTest extends TestCase
     }
 
     /** @test */
+    public function it_leaves_horizontal_rules_in_a_string_without_front_matter_intact()
+    {
+        $contents = "Intro\n\n---\n\nSection two\n\n---\n\nSection three";
+
+        $document = YamlFrontMatter::markdownCompatibleParse($contents);
+
+        $this->assertEmpty($document->matter());
+        $this->assertEquals($contents, $document->body());
+    }
+
+    /** @test */
     public function it_can_parse_a_file_partial_front_matter()
     {
         // If there is only one YAML control block, (---) the front matter is invalid
@@ -108,5 +119,16 @@ class YamlFrontMatterMarkdownCompatibleParseTest extends TestCase
         $this->assertInstanceOf(Document::class, $document);
         $this->assertEquals(['foo' => 'bar'], $document->matter());
         $this->assertEmpty($document->body());
+    }
+
+    /** @test */
+    public function it_can_parse_empty_front_matter_after_a_byte_order_mark_on_its_own_line()
+    {
+        $contents = "\xEF\xBB\xBF\n---\n---\n\nLorem ipsum.";
+
+        $document = YamlFrontMatter::markdownCompatibleParse($contents);
+
+        $this->assertSame([], $document->matter());
+        $this->assertSame('Lorem ipsum.', $document->body());
     }
 }

@@ -65,6 +65,16 @@ class YamlFrontMatterTest extends TestCase
                 ['foo' => '---bar'],
                 [],
             ],
+            // Horizontal rules in a document without front matter
+            [
+                "Intro\n\n---\n\nfoo: bar\n\n---\n\nLorem ipsum.",
+                [],
+                [
+                    'Intro',
+                    'foo: bar',
+                    'Lorem ipsum.',
+                ],
+            ],
         ];
     }
 
@@ -76,5 +86,16 @@ class YamlFrontMatterTest extends TestCase
         $this->assertInstanceOf(Document::class, $document);
         $this->assertEquals(['foo' => 'bar'], $document->matter());
         $this->assertStringContainsString('Lorem ipsum.', $document->body());
+    }
+
+    /** @test */
+    public function it_can_parse_front_matter_after_a_byte_order_mark_on_its_own_line()
+    {
+        $contents = "\xEF\xBB\xBF\n---\nfoo: bar\n---\n\nLorem ipsum.";
+
+        $document = YamlFrontMatter::parse($contents);
+
+        $this->assertSame(['foo' => 'bar'], $document->matter());
+        $this->assertSame("\nLorem ipsum.", $document->body());
     }
 }
