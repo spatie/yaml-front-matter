@@ -20,7 +20,7 @@ class DocumentTest extends TestCase
     }
 
     /** @test */
-    public function it_cant_return_all_front_matter()
+    public function it_can_return_all_front_matter()
     {
         $matter = $this->document->matter();
 
